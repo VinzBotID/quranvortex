@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080e0c">
+  <meta name="description" content="Vortex Quran - Al-Qur'an Digital, baca dan dengarkan Al-Qur'an dengan mudah.">
+  <title>Vortex Quran — Al-Qur'an Digital</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <a href="#" class="brand" id="homeBtn">
+      <div class="brand-icon">۞</div>
+      <div>
+        <div class="brand-name">VORTEX <span>QURAN</span></div>
+        <div class="brand-sub">THE DIGITAL QURAN</div>
+      </div>
+    </a>
+
+    <button class="icon-btn" id="settingsBtn" aria-label="Pengaturan">⚙</button>
+  </header>
+
+  <main id="homePage">
+
+    <section class="hero">
+      <div class="hero-pattern"></div>
+
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          DIGITAL QURAN EXPERIENCE
+        </div>
+
+        <h1>Temukan Ketenangan<br>Dalam <span>Al-Qur'an.</span></h1>
+
+        <p>
+          Baca, pahami, dan dengarkan ayat suci Al-Qur'an
+          kapan saja dan di mana saja.
+        </p>
+
+        <button class="hero-btn" id="continueBtn">
+          <span>◉</span> Lanjutkan Membaca
+        </button>
+      </div>
+
+      <div class="hero-decoration">۞</div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-icon">☾</span>
+        <div>
+          <strong>114</strong>
+          <small>Surah</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">✦</span>
+        <div>
+          <strong>30</strong>
+          <small>Juz</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">۞</span>
+        <div>
+          <strong>6236</strong>
+          <small>Ayat</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">YOUR JOURNEY</div>
+          <h2>Terakhir Dibaca</h2>
+        </div>
+      </div>
+
+      <div id="lastRead" class="last-read empty">
+        <div class="last-icon">۞</div>
+        <div>
+          <strong>Belum ada bacaan</strong>
+          <p>Mulai membaca Al-Qur'an hari ini.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">HOLY QURAN</div>
+          <h2>Daftar Surah</h2>
+          <p class="section-desc">Jelajahi seluruh 114 surah Al-Qur'an.</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Cari nama surah atau nomor...">
+        <span class="search-shortcut">114 SURAH</span>
+      </div>
+
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">Semua Surah</button>
+        <button class="filter-btn" data-filter="Mekah">Makkiyah</button>
+        <button class="filter-btn" data-filter="Madinah">Madaniyah</button>
+      </div>
+
+      <div id="surahGrid" class="surah-grid">
+        <div class="loading">
+          <span class="spinner"></span> Memuat daftar surah...
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <main id="readerPage" class="hidden">
+
+    <div class="reader-toolbar">
+      <button class="back-btn" id="backBtn">← Kembali</button>
+      <button class="icon-btn" id="readerSettingsBtn">Aa</button>
+    </div>
+
+    <section class="surah-banner">
+      <div class="banner-decoration">۞</div>
+      <div class="section-kicker">THE HOLY QURAN</div>
+      <h1 id="readerName">Al-Fatihah</h1>
+      <div class="reader-meta" id="readerMeta"></div>
+
+      <div class="arabic-bismillah">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </div>
+
+      <div class="bismillah-caption">
+        Dengan nama Allah Yang Maha Pengasih, Maha Penyayang
+      </div>
+    </section>
+
+    <div class="reader-audio">
+      <div class="audio-info">
+        <span class="audio-icon">♫</span>
+        <div>
+          <strong>Murottal Surah</strong>
+          <small>Pilih qari favoritmu</small>
+        </div>
+      </div>
+
+      <select id="qariSelect" aria-label="Pilih qari">
+        <option value="05">Misyari Al-Afasy</option>
+        <option value="01">Abdullah Al-Juhany</option>
+        <option value="02">Abdul Muhsin Al-Qasim</option>
+        <option value="03">Abdurrahman As-Sudais</option>
+        <option value="04">Ibrahim Al-Dossari</option>
+        <option value="06">Yasser Al-Dosari</option>
+      </select>
+
+      <button id="playFullBtn" class="play-full">▶ Putar Surah</button>
+    </div>
+
+    <div class="verse-options">
+      <label>
+        <input type="checkbox" id="showLatin" checked>
+        Latin
+      </label>
+
+      <label>
+        <input type="checkbox" id="showTranslation" checked>
+        Terjemahan
+      </label>
+    </div>
+
+    <div id="verseList" class="verse-list">
+      <div class="loading">
+        <span class="spinner"></span> Memuat ayat...
+      </div>
+    </div>
+
+    <div class="reader-navigation">
+      <button id="prevSurah">← Surah Sebelumnya</button>
+      <button id="nextSurah">Surah Berikutnya →</button>
+    </div>
+
+  </main>
+
+  <main id="settingsPage" class="hidden">
+
+    <div class="reader-toolbar">
+      <button class="back-btn" id="settingsBack">← Kembali</button>
+    </div>
+
+    <div class="settings-header">
+      <div class="section-kicker">PERSONALIZATION</div>
+      <h1>Pengaturan</h1>
+      <p>Sesuaikan pengalaman membaca Al-Qur'an.</p>
+    </div>
+
+    <div class="setting-card">
+      <div>
+        <strong>Bahasa Antarmuka</strong>
+        <small>Pilih bahasa tampilan website.</small>
+      </div>
+
+      <select id="languageSelect">
+        <option value="id">Bahasa Indonesia</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="setting-card">
+      <div>
+        <strong>Ukuran Tulisan Arab</strong>
+        <small>Atur kenyamanan membaca.</small>
+      </div>
+
+      <div class="font-controls">
+        <button id="fontDown">−</button>
+        <span id="fontValue">32px</span>
+        <button id="fontUp">+</button>
+      </div>
+    </div>
+
+    <div class="setting-card">
+      <div>
+        <strong>Audio Otomatis</strong>
+        <small>Lanjutkan ke ayat berikutnya.</small>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="autoNext">
+        <span class="switch-slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-card">
+      <div>
+        <strong>Hapus Progres Bacaan</strong>
+        <small>Reset riwayat terakhir dibaca.</small>
+      </div>
+
+      <button class="danger-btn" id="clearProgress">Reset</button>
+    </div>
+
+    <div class="about-card">
+      <div class="brand-icon about-icon">۞</div>
+
+      <div class="brand-name">VORTEX <span>QURAN</span></div>
+
+      <p>Al-Qur'an Digital Experience</p>
+
+      <a
+        href="https://whatsapp.com/channel/0029Vb65oya2Jl8IkD5zyM2a"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="channel-btn"
+      >
+        <span class="channel-icon">◉</span>
+        Gabung Saluran WhatsApp
+        <span class="channel-arrow">↗</span>
+      </a>
+
+      <div class="channel-caption">
+        Ikuti saluran resmi Vortex Quran untuk mendapatkan informasi terbaru.
+      </div>
+
+      <small>Version 1.0.0 · 2026</small>
+    </div>
+
+  </main>
+
+</div>
+
+<footer class="bottom-player hidden" id="bottomPlayer">
+  <div class="player-info">
+    <span class="player-symbol">♫</span>
+    <div>
+      <strong id="playerTitle">Murottal</strong>
+      <small id="playerSubtitle">Vortex Quran</small>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" controls preload="none"></audio>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
